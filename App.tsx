@@ -16,6 +16,14 @@ import type { QuizAnswers, QuizResult } from './src/types';
 import { buildQuizResult, createInitialAnswers, getCompletion } from './src/utils/scoring';
 
 type Stage = 'welcome' | 'quiz' | 'results';
+const MINIMUM_LOADING_MS = 5000;
+
+function waitForMinimumLoadingTime(startedAt: number): Promise<void> {
+  const remaining = MINIMUM_LOADING_MS - (Date.now() - startedAt);
+  return remaining > 0
+    ? new Promise<void>((resolve) => setTimeout(resolve, remaining))
+    : Promise.resolve();
+}
 
 export default function App() {
   const [stage, setStage] = useState<Stage>('welcome');
@@ -39,6 +47,7 @@ export default function App() {
   const reveal = async () => {
     if (submitting.current || !getCompletion(answers).isComplete) return;
     submitting.current = true;
+    const loadingStartedAt = Date.now();
     setLoading(true);
     try {
       let metadata: QuizResult['metadata'];
@@ -48,9 +57,18 @@ export default function App() {
         metadata = { status: 'error', byProfileId: {} };
       }
       resultCounter.current += 1;
-      setResult(buildQuizResult(answers, CHARACTER_PROFILES, metadata, resultCounter.current));
+      const nextResult = buildQuizResult(
+        answers,
+        CHARACTER_PROFILES,
+        metadata,
+        resultCounter.current,
+      );
+      await waitForMinimumLoadingTime(loadingStartedAt);
+      setResult(nextResult);
       setStage('results');
     } finally {
+      // Also hold the loading state for the minimum duration on exceptional paths.
+      await waitForMinimumLoadingTime(loadingStartedAt);
       submitting.current = false;
       setLoading(false);
     }

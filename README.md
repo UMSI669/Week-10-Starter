@@ -56,7 +56,7 @@ Notes on React Native Elements 5:
 | --- | --- | --- |
 | `Input` | Welcome | Labeled “Wizard name”, 30-char limit, validation message after interaction |
 | `Button` (disabled) | Welcome, Quiz | “Begin quiz” and “Reveal my match” stay disabled until the input is valid |
-| `Button` (loading) | Quiz | “Consulting the Sorting Hat…” while metadata loads; blocks duplicate submits |
+| `Button` (loading) | Quiz | “Consulting the Sorting Hat…” stays visible for at least 5 seconds; blocks duplicate submits |
 | `Slider` | Quiz | Five 1–5 integer sliders with numeric value, endpoint labels, −/+ and “Use this value” |
 | `ButtonGroup` | Quiz | Two single-choice scenarios (vertical on narrow screens) |
 | `CheckBox` | Quiz | Values question limited to exactly two choices, with a count and limit message |
@@ -147,7 +147,7 @@ These are design goals, not a formal accessibility audit.
 4. Choose a **ButtonGroup** scenario answer, then change it.
 5. Check two values, then try a third to show the explanation and “2 of 2 selected.”
 6. Scroll to the progress card: the **Reveal my match** button stays disabled and lists what's missing.
-7. Finish the quiz and press **Reveal my match** to show “Consulting the Sorting Hat…”.
+7. Finish the quiz and press **Reveal my match** to show “Consulting the Sorting Hat…” for at least 5 seconds.
 8. Explain the result, standout traits, and **Quiz fit**, and open **How matching works**.
 9. In **Explore the characters**, search “Dobby” and then “No Hogwarts house.”
 10. Rate the match with the **Rating** stars.
