@@ -175,13 +175,13 @@ Each component has a specific role:
 
 ## Character API and Fallback Data
 
-Personality matching uses local profiles. The API, when integrated, supplies character metadata such as names, houses, and images—not personality scores.
+Personality matching uses local profiles. The API supplies character metadata such as names, houses, and images—not personality scores.
 
-Before submission, add the verified details:
+Current integration details:
 
-- **API provider:** HP-API (`https://hp-api.onrender.com/api/characters`)
-- **Documentation:** https://hp-api.onrender.com/ · source: https://github.com/KostaSav/hp-api
-- **Integration status:** Integrated in `src/services/characterApi.ts`. The schema, character IDs (Dobby included), and CORS were verified in the API's open-source repo. The live host couldn't be reached from the build environment, so confirm a live request once on a normal network.
+- **API provider:** PotterAPI by Fedeperin (`https://potterapi-fedeperin.vercel.app/en/characters`)
+- **Why it changed:** the former HP-API host now responds with HTTP 503 and says the service has been suspended by its owner.
+- **Integration status:** Integrated in `src/services/characterApi.ts`. Its `fullName`, `hogwartsHouse`, and `image` fields are normalized, and the live endpoint's CORS response was confirmed. PotterAPI has six of the seven quiz characters; Dobby uses his local profile and a configured PotterDB portrait URL, with initials as the final fallback.
 
 The intended fallback behavior is:
 

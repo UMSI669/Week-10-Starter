@@ -17,9 +17,11 @@ export interface CharacterProfile {
   /** Fan-written description (our interpretation, not official data). */
   description: string;
   scores: TraitScores;
-  /** HP-API record id, verified against the API's published data file. */
+  /** Portrait URL used when the live character API has no image for this profile. */
+  portraitUrl?: string;
+  /** Legacy provider record id; name aliases also support providers without ids. */
   apiId: string;
-  /** Extra exact names to accept if the API id ever changes. */
+  /** Extra exact provider names, including expanded full names. */
   apiAliases: string[];
 }
 

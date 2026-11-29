@@ -39,7 +39,7 @@ function Portrait({ name, uri, size }: { name: string; uri: string | null; size:
         onError={() => setFailed(true)}
         accessible
         accessibilityRole="image"
-        accessibilityLabel={`Image of ${name} provided by HP-API`}
+        accessibilityLabel={`Portrait of ${name}`}
       />
     );
   }
@@ -63,7 +63,11 @@ export function CharacterCard({ profile, metadata, apiLoaded, compact, children 
 
   return (
     <View style={[styles.card, compact && styles.cardCompact]} testID={`character-card-${profile.id}`}>
-      <Portrait name={profile.name} uri={metadata?.imageUrl ?? null} size={compact ? 64 : 104} />
+      <Portrait
+        name={profile.name}
+        uri={metadata?.imageUrl ?? profile.portraitUrl ?? null}
+        size={compact ? 64 : 104}
+      />
       <View style={styles.body}>
         <Text h3={!compact} h4={compact} h3Style={styles.name} h4Style={styles.name}>
           {profile.name}

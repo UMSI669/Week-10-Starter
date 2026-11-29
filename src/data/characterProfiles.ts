@@ -15,9 +15,8 @@ function scores(
   return { courage, curiosity, ambition, empathy, independence };
 }
 
-// apiId values were checked against data/characters.json in the HP-API
-// repository (github.com/KostaSav/hp-api). If they ever change, the service
-// falls back to exact-name matching (name + apiAliases).
+// The API uses full names for some characters. Match exact normalized names
+// and aliases so its records still resolve to our stable local profiles.
 export const CHARACTER_PROFILES: CharacterProfile[] = [
   {
     id: 'harry',
@@ -27,7 +26,7 @@ export const CHARACTER_PROFILES: CharacterProfile[] = [
     description:
       'An action-oriented friend who values courage, connection, and following his own judgment.',
     apiId: '9e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8',
-    apiAliases: [],
+    apiAliases: ['Harry James Potter'],
   },
   {
     id: 'hermione',
@@ -37,7 +36,7 @@ export const CHARACTER_PROFILES: CharacterProfile[] = [
     description:
       'A thoughtful problem-solver who values learning, preparation, and working toward meaningful goals.',
     apiId: '4c7e6819-a91a-45b2-a454-f931e4a7cce3',
-    apiAliases: [],
+    apiAliases: ['Hermione Jean Granger'],
   },
   {
     id: 'ron',
@@ -84,6 +83,8 @@ export const CHARACTER_PROFILES: CharacterProfile[] = [
     scores: scores(5, 3, 2, 5, 5),
     description:
       'A fiercely loyal and caring character who values freedom, follows his convictions, and shows courage when helping others.',
+    // PotterAPI does not include Dobby. Use the portrait from his PotterDB record.
+    portraitUrl: 'https://static.wikia.nocookie.net/harrypotter/images/8/82/Dobby.jpg',
     apiId: '0d8ea37f-35c4-4c7d-9dd2-8ccd96b0a2b3',
     apiAliases: [],
   },

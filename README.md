@@ -95,21 +95,21 @@ Dobby is a full match option. He takes part in scoring, ranking, results, and se
 
 ## Character API
 
-- **Provider:** HP-API, `https://hp-api.onrender.com/api/characters` (adapter in `src/services/characterApi.ts`)
-- **Docs and source:** https://hp-api.onrender.com/ and https://github.com/KostaSav/hp-api
-- **What was verified:** the endpoint, response schema (`id`, `name`, `species`, `house`, `image`, …), and `Access-Control-Allow-Origin: *` were checked in the API's open-source repo (`server.js`, `data/characters.json`). That data includes all seven characters, so each profile stores its verified HP-API `id`. Dobby's record has `species: "house-elf"`, an empty `house`, and an empty `image`.
-- **What was not verified:** our build environment's network blocked the live host, so no live HTTP request was made during development. Run the app once with internet to confirm.
+- **Provider:** PotterAPI by Fedeperin, `https://potterapi-fedeperin.vercel.app/en/characters` (adapter in `src/services/characterApi.ts`)
+- **Why this provider:** the previous HP-API host (`hp-api.onrender.com`) now returns HTTP 503 with `Service Suspended — This service has been suspended by its owner.` It can no longer supply quiz images.
+- **What was verified:** PotterAPI returns JSON records with `fullName`, `hogwartsHouse`, and `image`; its endpoint allows cross-origin requests. The response includes image records for Harry, Hermione, Ron, Luna, Neville, and Draco. The Harry image URL returned HTTP 200 and an image/png response.
+- **Coverage:** PotterAPI does not include Dobby. Dobby remains a valid quiz result with the local profile and a configured portrait URL from his PotterDB character record. His house is still shown as “No Hogwarts house.”
 
-The API supplies **metadata only** (house, species, image). Personality scores always come from local profiles.
+The API supplies **metadata only** (house and image; species is shown when provided). Personality scores always come from local profiles. PotterAPI's longer full names are mapped to local profiles using exact normalized names and aliases.
 
 ### Fallback behavior
 
 - The character list is requested once per session (started when the app loads), cached in memory, and capped by an 8-second timeout.
 - HTTP errors, network failures, timeouts, and malformed responses all produce a normal result screen with the note *“Showing local character details; live data is unavailable.”*
 - Records are validated and normalized. Empty strings become `null`, and only `https://` image URLs are used.
-- Matching uses the verified `id` first, then the exact normalized name or alias.
-- If the API loads but a character is missing, only that card says it uses local details.
-- A missing or broken image shows an initials placeholder.
+- Matching uses an API id when a provider supplies one, then the exact normalized name or alias.
+- If the API loads but a character is missing (currently Dobby), only that card says it uses local details.
+- When a profile has a configured portrait URL, it is used if the API has no image; a missing or broken image shows an initials placeholder.
 - Only successful responses are cached, so a later submission can retry after a failure.
 
 ## Testing
@@ -133,8 +133,8 @@ These are design goals, not a formal accessibility audit.
 ## Known limitations
 
 - Profiles are subjective fan interpretations, and the quiz is not a validated assessment.
-- The live HP-API request hasn't been tested from our build environment (see above). The free host may be slow to wake up, in which case the 8-second timeout falls back to local details.
-- HP-API's images are portraits hosted by the API. They load at runtime and aren't bundled with the app.
+- PotterAPI and one returned portrait URL were checked live during this update. The 8-second timeout still falls back to local details if the endpoint is unavailable.
+- Character images load from remote hosts at runtime and aren't bundled with the app. Dobby's PotterDB portrait URL is a local profile fallback; initials still appear if it fails to load.
 - RNE's `Rating` is swipe/tap-based, so the −/+ buttons next to it provide keyboard and screen-reader control.
 - RNE's `ButtonGroup` doesn't expose a per-option “selected” state to screen readers, so the “Selected: …” line announces it instead.
 - iOS and Android haven't been run on a device or simulator here. The code uses only Expo Go–compatible modules.
@@ -162,7 +162,7 @@ App.tsx                      stage state (welcome / quiz / results), layout, sub
 src/components/              TraitSlider, ScenarioQuestion, ValuesQuestion, CharacterCard, CharacterExplorer, Panel
 src/screens/                 WelcomeScreen, QuizScreen, ResultsScreen
 src/data/                    characterProfiles.ts, quizQuestions.ts
-src/services/characterApi.ts HP-API adapter (timeout, validation, cache)
+src/services/characterApi.ts PotterAPI adapter (timeout, validation, cache)
 src/utils/                   scoring.ts (pure model), search.ts
 src/types/                   shared types (+ a tiny icon-type shim for RNE 5)
 src/theme/                   RNE theme + icon registration

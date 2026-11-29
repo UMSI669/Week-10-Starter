@@ -1,14 +1,14 @@
 /**
- * HP-API adapter (https://hp-api.onrender.com, source: github.com/KostaSav/hp-api).
+ * PotterAPI adapter (https://potterapi-fedeperin.vercel.app).
  *
- * The API supplies character METADATA only (name, house, species, image).
+ * The API supplies character METADATA only (name, house, image; species if present).
  * Personality scores always come from our local profiles, and quiz results
  * never depend on this request succeeding.
  */
 import { CHARACTER_PROFILES } from '../data/characterProfiles';
 import type { CharacterMetadata, CharacterProfile, MetadataResult } from '../types';
 
-export const HP_API_CHARACTERS_URL = 'https://hp-api.onrender.com/api/characters';
+export const CHARACTER_API_URL = 'https://potterapi-fedeperin.vercel.app/en/characters';
 export const REQUEST_TIMEOUT_MS = 8000;
 
 type FetchLike = (input: string, init?: { signal?: AbortSignal }) => Promise<{
@@ -36,18 +36,20 @@ export function normalizeName(name: string): string {
 export function normalizeRecord(raw: unknown): CharacterMetadata | null {
   if (!raw || typeof raw !== 'object') return null;
   const record = raw as Record<string, unknown>;
-  const name = cleanString(record.name);
+  // PotterAPI uses `fullName` and `hogwartsHouse`; keep the old field names as
+  // fallbacks so cached fixtures or a compatible provider response still work.
+  const name = cleanString(record.fullName) ?? cleanString(record.name);
   if (!name) return null;
   return {
     apiId: cleanString(record.id),
     name,
-    house: cleanString(record.house),
+    house: cleanString(record.hogwartsHouse) ?? cleanString(record.house),
     species: cleanString(record.species),
     imageUrl: cleanImageUrl(record.image),
   };
 }
 
-/** Match API records to local profiles: verified id first, then exact name/alias. */
+/** Match provider ids when available, then exact normalized profile name or alias. */
 export function matchRecordsToProfiles(
   records: CharacterMetadata[],
   profiles: CharacterProfile[] = CHARACTER_PROFILES,
@@ -93,7 +95,7 @@ export async function requestCharacterMetadata(
   timeoutMs = REQUEST_TIMEOUT_MS,
 ): Promise<MetadataResult> {
   try {
-    const body = await fetchWithTimeout(HP_API_CHARACTERS_URL, timeoutMs, fetchImpl);
+    const body = await fetchWithTimeout(CHARACTER_API_URL, timeoutMs, fetchImpl);
     if (!Array.isArray(body)) throw new Error('Unexpected response format');
     const records = body
       .map(normalizeRecord)
