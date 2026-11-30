@@ -1,4 +1,5 @@
 import { Button, Input, Text } from '@rneui/themed';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Flourish, Panel } from '../components/Panel';
@@ -79,7 +80,13 @@ export function WelcomeScreen({ name, onNameChange, onBegin }: Props) {
           onPress={begin}
           disabled={error !== null}
           accessibilityHint={error ? 'Enter a wizard name to enable this button.' : undefined}
-          icon={{ type: 'material', name: 'auto-stories', color: error ? palette.disabledText : palette.onGold }}
+          icon={
+            <MaterialIcons
+              name="auto-stories"
+              size={20}
+              color={error ? palette.disabledText : palette.onGold}
+            />
+          }
           iconRight
           containerStyle={styles.begin}
         />
@@ -102,7 +109,7 @@ const styles = StyleSheet.create({
   title: { textAlign: 'center' },
   subtitle: { textAlign: 'center', fontSize: 19, lineHeight: 28, marginTop: spacing.sm },
   body: { fontSize: 17, lineHeight: 26 },
-  counter: { color: palette.creamMuted, fontSize: 14, marginTop: -spacing.sm, marginBottom: spacing.md },
+  counter: { color: palette.creamMuted, fontSize: 14, marginTop: spacing.sm, marginBottom: spacing.md },
   begin: { marginTop: spacing.sm },
   disabledNote: { color: palette.creamMuted, fontSize: 14, marginTop: spacing.sm, textAlign: 'center' },
   disclaimer: {
