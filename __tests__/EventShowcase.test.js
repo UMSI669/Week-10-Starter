@@ -79,6 +79,16 @@ describe('inline expansion', () => {
     expect(screen.getByTestId('event-upcoming:u1-summary').props.accessibilityState.expanded).toBe(true);
   });
 
+  it('can collapse a card after opening its contact help', async () => {
+    await renderEvents();
+    await press(screen.getByTestId('event-upcoming:u1-summary'));
+    await press(screen.getByTestId('event-upcoming:u1-organizer-tooltip-trigger'));
+    expect(screen.getByText(/Jordan Lee organizes this walk/)).toBeTruthy();
+
+    await press(screen.getByTestId('event-upcoming:u1-summary'));
+    expect(screen.queryByTestId('event-upcoming:u1-details')).toBeNull();
+  });
+
   it('allows several cards to stay open at once', async () => {
     await renderEvents();
     await press(screen.getByTestId('event-upcoming:u1-summary'));
