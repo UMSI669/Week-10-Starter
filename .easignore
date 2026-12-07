@@ -1,0 +1,27 @@
+# Dependencies, native CNG output, caches, and local build products.
+.git/
+node_modules/
+.expo/
+ios/
+android/
+dist/
+web-build/
+public/canvaskit.wasm
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Local credentials stay local; configure build keys in EAS environments.
+.env
+.env.*
+!.env.example
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Coursework and unrelated prototype files are not part of the mobile build.
+L10.docx
+demo/

@@ -12,6 +12,7 @@ By the end of this process, you will have:
 - Submitted a pull request for grading
 
 > [!TIP]
+>
 > ## Use AI when you get stuck
 >
 > You are encouraged to ask [U-M GPT](https://umgpt.umich.edu/) or another approved AI assistant to explain errors and help you troubleshoot.
@@ -28,16 +29,15 @@ Complete these items before beginning.
 
 You will need:
 
-- A [GitHub account](https://github.com/) 
-- To be logged into expo -  [go to Expo snack](https://snack.expo.dev/) and choose "Log in" if you aren't already and authenticate with your Umich Google account. 
-
+- A [GitHub account](https://github.com/)
+- To be logged into expo - [go to Expo snack](https://snack.expo.dev/) and choose "Log in" if you aren't already and authenticate with your Umich Google account.
 
 ### Software
 
 You will need:
 
 - [Git](https://git-scm.com/downloads)
-- [nvm](https://github.com/nvm-sh/nvm), the Node Version Manager (easy way to get to the needed version, currently the minimum is  20.19.4 )
+- [nvm](https://github.com/nvm-sh/nvm), the Node Version Manager (easy way to get to the needed version, currently the minimum is 20.19.4 )
   - Windows users may use [nvm-windows](https://github.com/coreybutler/nvm-windows)
 - A code editor:
   - [Visual Studio Code](https://code.visualstudio.com/)
@@ -159,8 +159,8 @@ The `.` means “create the Expo app in the current folder.”
 
 If you are asked whether packages may be installed, enter `y`.
 
-If it asks what SDK version you want to install, choose the version that matches the most recent Expo Go on your phone if available, 
-otherwise the most recent. Note that you can often install newer Expo Go versions than App Store or Play via https://expo.dev/go 
+If it asks what SDK version you want to install, choose the version that matches the most recent Expo Go on your phone if available,
+otherwise the most recent. Note that you can often install newer Expo Go versions than App Store or Play via https://expo.dev/go
 
 It should ask you ` You are creating a project inside of an existing Git repository. Skip initializing a new git repository?` - say `Y` for yes.
 
@@ -236,7 +236,6 @@ From the Expo terminal:
 - Press `a` to open an Android emulator.
 - Press `i` to open an iOS Simulator.
 - Press `i` to open a web Simulator.
-
 
 The iOS Simulator requires macOS and Xcode. The Android emulator requires Android Studio and an emulator configured in advance.
 
@@ -358,7 +357,6 @@ Update colors and typography
 
 ---
 
-
 ## 8. Open a Pull Request
 
 A **pull request**, or PR, asks the instructor to review your work.
@@ -394,8 +392,6 @@ Copy and complete this template:
 ## Prototype summary
 
 PROTOTYPE-DESCRIPTION
-
-
 
 ## How to test
 
